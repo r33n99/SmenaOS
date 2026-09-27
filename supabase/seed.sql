@@ -1,0 +1,2 @@
+-- Demo data is intentionally deferred to Phase 10.
+-- Local auth users should be created through Supabase Auth so passwords are hashed correctly.
