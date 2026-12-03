@@ -1,0 +1,69 @@
+{
+  "project": "ndmvyobdzlugabbzihez",
+  "date": "2026-10-18",
+  "transactionRollback": true,
+  "tests": [
+    {
+      "tap": [
+        "1..8",
+        "ok 1 - a user can only read businesses they belong to",
+        "ok 2 - members from another tenant are hidden",
+        "ok 3 - an owner can update their business",
+        "ok 4 - an owner cannot update another business",
+        "ok 5 - a user can update their own profile",
+        "ok 6 - a user cannot update another profile",
+        "ok 7 - anonymous users have no business table privileges",
+        "ok 8 - authenticated users have the intended select grant"
+      ],
+      "failures": 0,
+      "test_file": "tenant_isolation_test.sql"
+    },
+    {
+      "tap": [
+        "1..24",
+        "ok 1 - onboarding creates owner membership",
+        "ok 2 - onboarding creates first location",
+        "ok 3 - second open shift rejected",
+        "ok 4 - repeated sale returns same receipt",
+        "ok 5 - changed replay rejected",
+        "ok 6 - idempotency prevents duplicate sales",
+        "ok 7 - cannot spend more cash than available",
+        "ok 8 - discrepancy needs a comment",
+        "ok 9 - card sale excluded from expected cash",
+        "ok 10 - discrepancy calculated by database",
+        "ok 11 - cannot add sale to closed shift",
+        "ok 12 - cannot forge close balance through REST",
+        "ok 13 - cannot bypass sale command",
+        "ok 14 - anonymous cannot invoke financial commands",
+        "ok 15 - another tenant cannot see shifts",
+        "ok 16 - another tenant cannot close shift",
+        "ok 17 - invitation requires matching email",
+        "ok 18 - employee accepts invitation",
+        "ok 19 - employee can read assigned location",
+        "ok 20 - invitation cannot be reused",
+        "ok 21 - employee cannot read private team directory",
+        "ok 22 - cannot deactivate worker with open shift",
+        "ok 23 - deactivated employee loses location access",
+        "ok 24 - deactivated employee cannot open a shift"
+      ],
+      "failures": 0,
+      "test_file": "shift_workflows_test.sql"
+    },
+    {
+      "tap": [
+        "1..9",
+        "ok 1 - owner adds a priced product",
+        "ok 2 - server calculates sale total from catalog price",
+        "ok 3 - sale stores selected quantity",
+        "ok 4 - retry returns the original sale",
+        "ok 5 - changed retry is rejected",
+        "ok 6 - unknown product is rejected",
+        "ok 7 - a committed sale remains retryable after the shift closes",
+        "ok 8 - outsider cannot add a product",
+        "ok 9 - outsider cannot record a sale"
+      ],
+      "failures": 0,
+      "test_file": "product_sales_test.sql"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Brand } from "@/components/layout/brand";
 import { Button } from "@/components/ui/button";
+import { isDemoMode } from "@/features/demo/mode";
 
 export function MarketingHeader() {
   return (
@@ -9,8 +10,8 @@ export function MarketingHeader() {
         <Brand />
         <nav className="flex items-center gap-2" aria-label="Основная навигация">
           <Button asChild variant="ghost"><Link href="/pricing">Тарифы</Link></Button>
-          <Button asChild variant="ghost"><Link href="/login">Войти</Link></Button>
-          <Button asChild className="hidden sm:inline-flex"><Link href="/register">Попробовать</Link></Button>
+          <Button asChild variant="ghost"><Link href={isDemoMode ? "/app/dashboard" : "/login"}>{isDemoMode ? "Посмотреть демо" : "Войти"}</Link></Button>
+          <Button asChild className="hidden sm:inline-flex"><Link href={isDemoMode ? "/app/dashboard" : "/register"}>{isDemoMode ? "Открыть кабинет" : "Попробовать"}</Link></Button>
         </nav>
       </div>
     </header>

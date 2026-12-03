@@ -1,0 +1,11 @@
+@use '../../../styles/workspace-tokens' as t;
+
+.mobileShifts { display: grid; gap: 0; border-top: 1px solid t.$line; }
+.shift { padding: 16px 0; border-bottom: 1px solid t.$line; header { display: flex; justify-content: space-between; gap: 12px; color: t.$muted; font-size: 13px; } a { display: block; min-height: 44px; padding: 10px 0; color: t.$ink; font-size: 18px; font-weight: 600; &:focus-visible { @include t.focus; } } dl { display: grid; gap: 8px; div { display: flex; justify-content: space-between; gap: 12px; } dt { font-size: 14px; color: t.$muted; } dd { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; } } }
+.difference { color: t.$danger; }
+.desktopTable { display: none; overflow-x: auto; border: 1px solid t.$line; border-radius: t.$radius; background: #fff; table { width: 100%; text-align: left; font-size: 14px; } thead { background: t.$soft; } th, td { padding: 16px; } th { font-weight: 600; white-space: nowrap; } tbody tr { border-top: 1px solid t.$line; } }
+.number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mobileProducts { border-top: 1px solid t.$line; article { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid t.$line; } p { overflow-wrap: anywhere; font-weight: 600; } small { display: block; color: t.$muted; font-size: 14px; margin-top: 5px; } strong { white-space: nowrap; font-variant-numeric: tabular-nums; } }
+.empty { font-size: 14px; padding: 24px 0; color: t.$muted; }
+.section { margin-top: 24px; h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; } }
+@media (min-width: 960px) { .mobileShifts, .mobileProducts { display: none; } .desktopTable { display: block; } }

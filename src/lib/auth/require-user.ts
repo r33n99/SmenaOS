@@ -1,14 +1,12 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { headers } from "next/headers";
+import { auth } from "@/server/auth";
 
 export async function requireUser() {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.getClaims();
-  const userId = data?.claims?.sub;
-
-  if (error || !userId) {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session || !session.user.emailVerified) {
     redirect("/login");
   }
 
-  return { userId, claims: data.claims };
+  return { userId: session.user.id, user: session.user };
 }

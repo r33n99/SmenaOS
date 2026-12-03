@@ -1,0 +1,27 @@
+@use '../../../styles/workspace-tokens' as t;
+
+.pos { max-width: 1260px; min-height: 100dvh; margin: 0 auto; background: t.$surface; color: t.$ink; font-family: 'Segoe UI', Arial, sans-serif; }
+.pos button, .pos input, .pos textarea { font: inherit; }
+.pos button { touch-action: manipulation; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 16px; gap: 12px; }
+.heading { display: flex; align-items: center; gap: 8px; min-width: 0; h1 { font-size: 24px; line-height: 1.2; font-weight: 650; } p { color: t.$muted; font-size: 13px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+.heading > div { min-width: 0; }
+.back { @include t.touch; width: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px; &:focus-visible { @include t.focus; } }
+.currentShift { @include t.touch; padding: 0 12px; border: 1px solid t.$line; border-radius: 6px; background: t.$paper; white-space: nowrap; font-size: 14px !important; font-weight: 600 !important; flex-shrink: 0; &:focus-visible { @include t.focus; } }
+.screenTabs { display: flex; gap: 24px; padding: 0 20px; border-bottom: 1px solid t.$line; background: #fff; position: sticky; top: 0; z-index: 10; button { @include t.touch; padding: 10px 0; border-bottom: 3px solid transparent; font-weight: 600; &[aria-current='page'] { border-color: t.$accent; } &:focus-visible { @include t.focus; } } }
+.panel[hidden] { display: none; }
+.detailsPanel { padding: 24px 20px 40px; }
+.detailsPanel h2 { font-size: 20px; font-weight: 650; }
+.summary { margin: 16px 0 24px; div { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid t.$line; } dt { color: t.$muted; } dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; } }
+.shiftForms { display: grid; align-items: start; gap: 24px; > section { padding-top: 16px; border-top: 1px solid t.$line; } h3 { font-weight: 650; font-size: 18px; margin-bottom: 20px; } }
+.operations { margin-top: 20px; > article { display: flex; gap: 16px; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid t.$line; } p { overflow-wrap: anywhere; } small { display: block; margin-top: 5px; color: t.$muted; font-size: 13px; } strong { white-space: nowrap; font-variant-numeric: tabular-nums; } }
+.expenseAmount { color: t.$danger; }
+.voidedAmount { color: t.$muted; text-decoration: line-through; }
+.empty { color: t.$muted; padding: 20px 0; font-size: 14px; }
+@media (min-width: 680px) { .shiftForms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) and (min-aspect-ratio: 1.15) {
+  .pos { height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .header, .screenTabs { flex-shrink: 0; }
+  .panel { min-height: 0; flex: 1; }
+  .detailsPanel { height: 100%; overflow-y: auto; }
+}

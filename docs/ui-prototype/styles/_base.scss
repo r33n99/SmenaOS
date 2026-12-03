@@ -1,0 +1,20 @@
+@use 'tokens' as t;
+
+* { box-sizing: border-box; }
+body { margin: 0; background: t.$paper; color: t.$ink; font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; border: 0; background: transparent; color: inherit; }
+button, a, input, textarea, summary { &:focus-visible { @include t.focus; } }
+button:disabled { cursor: default; opacity: .45; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 24px; line-height: 1.2; }
+h2 { font-size: 20px; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.primary { @include t.touch; display: flex; width: 100%; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; border-radius: t.$radius; background: t.$accent; color: #fff; font-weight: 650; }
+.secondary { @include t.touch; padding: 12px 16px; border: 1px solid t.$line; border-radius: t.$radius; background: #fff; }
+.text-action { @include t.touch; font-size: 14px; color: t.$accent; padding: 0 8px; }
+.icon-action { @include t.touch; width: 48px; font-size: 28px; border-radius: t.$radius; }
+.empty { padding: 24px 0; color: t.$muted; font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; clip: rect(0,0,0,0); overflow: hidden; white-space: nowrap; }
+.toast { position: fixed; z-index: 20; bottom: 90px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 14px 20px; border-radius: t.$radius; background: t.$ink; color: #fff; box-shadow: 0 4px 16px #0002; font-size: 14px; }

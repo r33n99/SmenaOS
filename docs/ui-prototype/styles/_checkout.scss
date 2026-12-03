@@ -1,0 +1,15 @@
+@use 'tokens' as t;
+
+.ticket { display: none; border-left: 1px solid t.$line; padding: 16px; }
+.ticket__title, .checkout__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ticket__bottom { margin-top: auto; }
+.ticket-items { margin: 12px 0 24px; }
+.ticket-item { padding: 12px 0; border-bottom: 1px solid t.$line; .ticket-item__info { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; strong { font-weight: 650; } } .quantity { max-width: 160px; margin: 6px 0 0 auto; } }
+.total { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; strong { font-size: 24px; font-variant-numeric: tabular-nums; } }
+.payment { display: flex; gap: 6px; margin: 8px 0 18px; button { @include t.touch; flex: 1; padding: 8px 4px; border: 1px solid t.$line; border-radius: 6px; font-size: 13px; font-weight: 600; &[aria-pressed='true'] { color: t.$accent; border-color: t.$accent; background: t.$accent-soft; } } }
+.checkout { width: 100%; max-width: 500px; max-height: 92dvh; margin: auto auto 0; border: 0; padding: 16px 20px max(20px,env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; background: #fff; color: t.$ink; box-shadow: 0 -12px 40px #0002; &::backdrop { background: #27282077; } fieldset { border: 0; padding: 0; margin: 0; legend { font-weight: 600; font-size: 14px; } } }
+.checkout__bottom { position: sticky; bottom: -20px; background: #fff; padding-top: 8px; }
+.comment { margin-bottom: 20px; summary { @include t.touch; padding: 10px 0; color: t.$muted; font-size: 14px; cursor: pointer; } textarea { display: block; width: 100%; padding: 12px; border: 1px solid t.$line; border-radius: 6px; font-size: 16px; } }
+.shift-dialog { p { margin: 12px 0; } label { display: block; margin: 20px 0 8px; font-weight: 600; } input { @include t.touch; width: 100%; border: 1px solid t.$line; border-radius: 6px; padding: 12px; margin-bottom: 20px; font-size: 24px; } }
+@media (min-width: 680px) { .checkout { margin: auto; border-radius: 12px; } }
+@media (min-width: 960px) and (min-aspect-ratio: 1.15) { .ticket { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; } .ticket-items { flex: 1; overflow-y: auto; } .ticket__title, .ticket__bottom { flex-shrink: 0; } }

@@ -1,0 +1,15 @@
+@use '../../../styles/workspace-tokens' as t;
+.filters { background: #fff; border: 1px solid t.$line; padding: 16px; border-radius: t.$radius; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; button { padding: 8px 14px; min-height: 44px; border: 1px solid t.$line; border-radius: 6px; } }
+.fields { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; > button, > a { min-height: 48px; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 6px; } > a { border: 1px solid t.$line; } }
+.dateField { min-width: 0; width: 170px; > label { display: block; font-size: 14px; margin-bottom: 8px; } }
+.inputRow { display: flex; border: 1px solid t.$line; border-radius: 6px; input { min-width: 0; width: 120px; padding: 10px; font-size: 16px; min-height: 48px; } button { width: 44px; display: grid; place-items: center; } }
+.location { display: grid; gap: 8px; font-size: 14px; min-width: 0; select { min-height: 48px; max-width: 100%; border: 1px solid t.$line; padding: 10px; border-radius: 6px; font-size: 16px; } }
+.apply { background: t.$accent; color: white; font-weight: 600; }
+.overlay { position: fixed; inset: 0; background: #20251a66; z-index: 70; }
+.calendar { position: fixed; z-index: 71; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(376px,calc(100vw - 24px)); padding: 12px; border-radius: t.$radius; background: #fff; color: t.$ink; box-shadow: 0 15px 60px #0003; font-family: 'Segoe UI',Arial,sans-serif; p { font-size: 12px; color: t.$muted; margin-top: 12px; } button { min-height: 44px; border-radius: 5px; display: grid; place-items: center; } button:focus-visible { @include t.focus; } }
+.calendarHeader,.month { display: flex; align-items: center; justify-content: space-between; gap: 8px; button { min-width: 44px; } }
+.calendarHeader { font-weight: 650; }.month { margin: 8px 0; h3 { text-transform: capitalize; } }
+.grid > div { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 2px; span { text-align: center; padding: 8px 0; color: t.$muted; font-size: 13px; } button { font-size: 15px; border: 1px solid transparent; &[aria-selected='true'] { background: t.$accent; color: #fff; } &[data-other='true'] { color: #7d8077; } &[aria-current='date'] { border-color: t.$accent; } } }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+@media(max-width:440px) { .dateField { width: calc(50% - 7px); }.inputRow input { width: 100%; }.location { width: 100%; } }

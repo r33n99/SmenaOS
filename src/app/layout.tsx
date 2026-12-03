@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s — SmenaOS",
   },
   description:
-    "Продажи, касса, остатки и пересменка в одной простой системе для малого бизнеса.",
+    "Продажи, расходы, касса и пересменка в одной простой системе для малого бизнеса.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

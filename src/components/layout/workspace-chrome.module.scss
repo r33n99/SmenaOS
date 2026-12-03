@@ -1,0 +1,7 @@
+@use '../../styles/workspace-tokens' as t;
+
+.workspace { --primary: #{t.$accent}; --primary-foreground: #fff; --ring: #{t.$accent}; --background: #{t.$surface}; --foreground: #{t.$ink}; --muted: #{t.$soft}; --muted-foreground: #{t.$muted}; --border: #{t.$line}; --accent: #{t.$soft}; --accent-foreground: #{t.$ink}; background: t.$paper; min-height: 100dvh; padding-bottom: 80px; font-family: 'Segoe UI', Arial, sans-serif; }
+.cashier > header, .cashier > .context, .cashier > .mobileNavigation { display: none; }
+.cashier { padding-bottom: 0; }
+.context { max-width: 1280px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 0 auto; padding: 16px 20px 0; > p { display: none; } select, button { min-height: 44px; } }
+@media (min-width: 640px) { .workspace { padding-bottom: 0; } .context > p { display: block; } }

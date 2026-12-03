@@ -1,0 +1,13 @@
+@use '../../../styles/workspace-tokens' as t;
+
+.correction {
+  margin-top: 8px;
+  summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; color: t.$danger; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  summary:focus-visible { @include t.focus; }
+  form { display: grid; gap: 8px; max-width: 420px; }
+  label { font-size: 14px; }
+  input { width: 100%; min-width: 0; min-height: 48px; padding: 10px; border: 1px solid t.$line; border-radius: 6px; background: t.$paper; }
+  button { min-height: 48px; padding: 10px 16px; border: 1px solid t.$danger; border-radius: 6px; color: t.$danger; background: t.$paper; }
+  button:disabled { opacity: .6; }
+  input:focus-visible, button:focus-visible { @include t.focus; }
+}

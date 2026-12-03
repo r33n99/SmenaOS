@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-18",
+  "environment": "local native PostgreSQL",
+  "registration": "passed through UI",
+  "confirmation": "passed from local SMTP letter",
+  "callback": "localhost:3010/login?verified=1",
+  "login": "passed",
+  "workspaceCreation": "passed",
+  "productCreation": "passed",
+  "sale": {
+    "quantity": 2,
+    "unitPrice": 125.5,
+    "total": 251,
+    "payment": "CASH",
+    "rows": 1,
+    "reloadedHistory": "passed"
+  },
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "width": 465,
+      "height": 758,
+      "overflow": false
+    },
+    {
+      "width": 1025,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "width": 1164,
+      "height": 655,
+      "overflow": false
+    }
+  ],
+  "fixes": [
+    "Auth input and button touch targets increased to 48px"
+  ],
+  "externalMail": "not configured"
+}

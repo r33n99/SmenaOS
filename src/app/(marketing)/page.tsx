@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock3, ReceiptText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { isDemoMode } from "@/features/demo/mode";
 
 const steps = [
   { icon: Clock3, title: "Откройте смену", text: "Выберите точку и укажите сумму в кассе." },
-  { icon: ReceiptText, title: "Фиксируйте продажи", text: "Добавляйте товары и расходы в пару касаний." },
+  { icon: ReceiptText, title: "Фиксируйте продажи", text: "Выбирайте товары по фото, указывайте количество и способ оплаты." },
   { icon: CheckCircle2, title: "Получите отчёт", text: "SmenaOS посчитает кассу и покажет расхождение." },
 ];
 
@@ -14,22 +15,19 @@ export default function HomePage() {
     <main>
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-28">
         <div className="flex flex-col justify-center">
-          <p className="mb-5 w-fit rounded-full border bg-card px-3 py-1 text-sm font-medium text-primary">
-            Простая операционная система для малого бизнеса
-          </p>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-            Закрывайте смену за несколько минут, а не за 2 часа
+            Продажи и касса по сменам
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Продажи, касса, остатки и пересменка — в одной понятной системе для магазинов,
+            Продажи, расходы, касса и пересменка — в одной понятной системе для магазинов,
             кофеен и сервисных точек.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link href="/register">Попробовать бесплатно <ArrowRight /></Link>
+              <Link href={isDemoMode ? "/app/dashboard" : "/register"}>{isDemoMode ? "Посмотреть демо" : "Попробовать бесплатно"} <ArrowRight /></Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="#how-it-works">Посмотреть демо</Link>
+              <Link href="#how-it-works">Как это работает</Link>
             </Button>
           </div>
         </div>
@@ -73,11 +71,10 @@ export default function HomePage() {
           <p className="text-sm font-semibold text-primary">Как это работает</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight">От открытия до готового отчёта</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {steps.map((step, index) => (
+            {steps.map((step) => (
               <Card key={step.title}>
                 <CardContent className="p-6">
                   <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary"><step.icon /></div>
-                  <p className="text-sm text-muted-foreground">0{index + 1}</p>
                   <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.text}</p>
                 </CardContent>

@@ -1,0 +1,15 @@
+$ink: #272b25;
+$action: #343930;
+$muted: #666d60;
+
+body { margin: 0; background: #f5f4ef; color: $ink; font-family: Arial, sans-serif; }
+.outer { width: 100%; border-collapse: collapse; }
+.gutter { padding: 40px 20px; }
+.letter { max-width: 520px; width: 100%; margin: auto; border-collapse: collapse; }
+.brand { font-size: 20px; font-weight: bold; padding-bottom: 28px; }
+.content { padding: 28px; background: white; border: 1px solid #dedfd7; }
+h1 { margin: 0 0 20px; font-size: 24px; line-height: 1.3; }
+.message { font-size: 16px; line-height: 1.6; margin: 0 0 28px; }
+.action { display: inline-block; background: $action; color: white; text-decoration: none; border-radius: 6px; padding: 16px 22px; font-size: 16px; font-weight: bold; }
+.notice { font-size: 13px; line-height: 1.6; color: $muted; margin: 28px 0 0; }
+.fallback { padding-top: 20px; font-size: 12px; line-height: 1.6; color: $muted; word-break: break-all; a { color: $action; } }

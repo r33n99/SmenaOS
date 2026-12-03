@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варианты кассы — SmenaOS</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <header class="proposal">
+    <div class="proposal__heading"><strong>SmenaOS · варианты кассы</strong><a href="/app/shifts/33333333-3333-4333-8333-333333333333">Текущая версия ↗</a></div>
+    <div class="variants" role="group" aria-label="Вариант интерфейса">
+      <button data-variant="photo" aria-pressed="true">A · Фото</button>
+      <button data-variant="dense" aria-pressed="false">B · Плотнее</button>
+      <button data-variant="popular" aria-pressed="false">C · Частые</button>
+    </div>
+    <p id="variant-note">Рекомендуемый: 2 колонки на телефоне, чек рядом на широком планшете.</p>
+    <small>Кликабельный прототип. Продажи сохраняются только в этом браузере.</small>
+  </header>
+  <main class="pos" data-variant="photo">
+    <header class="pos__header"><div><h1>Касса</h1><span>Центр · Алина</span></div><button class="shift-link" data-screen="shift" aria-controls="shift-screen">Текущая смена</button></header>
+    <nav class="work-tabs" aria-label="Рабочий экран"><button data-screen="sale" aria-current="page">Продажа</button><button data-screen="history">История</button><button data-screen="shift">Смена</button></nav>
+    <section id="sale-screen" class="sale-workspace">
+      <div class="catalog">
+        <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" placeholder="Найти товар" autocomplete="off" aria-label="Поиск товара"><button id="clear-search" aria-label="Очистить поиск" hidden>×</button></label>
+        <div id="categories" class="categories" role="group" aria-label="Категории"></div>
+        <div id="products" class="products"></div>
+        <p id="no-results" class="empty" hidden>Товары не найдены</p>
+      </div>
+      <aside class="ticket" aria-label="Текущий чек">
+        <div class="ticket__title"><h2>Чек</h2><button class="text-action clear-cart">Очистить</button></div>
+        <div id="desktop-items" class="ticket-items"></div>
+        <div class="ticket__bottom"><div class="total"><span>Итого</span><strong class="total-value">0 сом</strong></div><div class="payment" role="group" aria-label="Способ оплаты"></div><button class="primary save-sale" disabled>Записать продажу</button></div>
+      </aside>
+    </section>
+    <section id="history-screen" class="secondary-screen" hidden><div class="section-title"><h2>Продажи смены</h2><span id="receipt-count"></span></div><div id="history-list"></div></section>
+    <section id="shift-screen" class="secondary-screen" hidden><h2>Смена · Центр</h2><dl class="shift-summary"><div><dt>Открыта</dt><dd>Сегодня, 09:00</dd></div><div><dt>Наличные на начало</dt><dd>5 000 сом</dd></div><div><dt>Продажи</dt><dd id="shift-revenue">0 сом</dd></div><div><dt>Ожидаемые наличные</dt><dd id="shift-cash">5 000 сом</dd></div></dl><button id="show-expense" class="secondary">Записать расход</button><button id="show-close" class="secondary">Сверить и закрыть смену</button><p class="empty">Расход и закрытие показаны для оценки интерфейса.</p></section>
+    <footer class="cart-dock" id="cart-dock"><button id="open-ticket" class="primary" disabled><span class="cart-count">Чек · 0 шт.</span><strong class="total-value">0 сом</strong><span aria-hidden="true">→</span></button></footer>
+    <p id="toast" class="toast" role="status" hidden></p>
+  </main>
+  <dialog id="checkout" class="checkout">
+    <div class="checkout__header"><h2>Чек</h2><button id="close-ticket" class="icon-action" aria-label="Закрыть чек">×</button></div>
+    <div id="mobile-items" class="ticket-items"></div>
+    <div class="checkout__bottom"><div class="total"><span>Итого</span><strong class="total-value">0 сом</strong></div><fieldset><legend>Способ оплаты</legend><div class="payment" role="group" aria-label="Способ оплаты"></div></fieldset><details class="comment"><summary>Добавить комментарий</summary><label for="notes" class="sr-only">Комментарий к продаже</label><textarea id="notes" maxlength="500" rows="2"></textarea></details><button class="primary save-sale" disabled>Записать продажу</button></div>
+  </dialog>
+  <dialog id="shift-dialog" class="checkout shift-dialog"><div class="checkout__header"><h2 id="shift-dialog-title"></h2><button id="close-shift-dialog" class="icon-action" aria-label="Закрыть окно">×</button></div><p id="shift-dialog-context"></p><label for="cash-input">Сумма, сом</label><input id="cash-input" inputmode="decimal" placeholder="0,00"><button id="shift-demo-action" class="primary">Готово</button><p class="empty">Прототип: касса в приложении не изменится.</p></dialog>
+</body>
+</html>

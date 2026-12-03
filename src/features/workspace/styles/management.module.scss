@@ -1,0 +1,13 @@
+@use '../../../styles/workspace-tokens' as t;
+.page { max-width: 1200px; margin: auto; padding: 24px 20px; h1 { font-size: 28px; font-weight: 650; margin-bottom: 20px; } h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; } }
+.layout { display: grid; gap: 28px; align-items: start; }
+.panel { background: #fff; border: 1px solid t.$line; border-radius: t.$radius; padding: 20px; min-width: 0; }
+.form { display: grid; gap: 16px; fieldset { display: grid; gap: 16px; min-width: 0; } label { display: grid; gap: 8px; font-size: 14px; font-weight: 550; } input:not([type='checkbox']),select { width: 100%; min-width: 0; min-height: 48px; border: 1px solid t.$line; border-radius: 6px; padding: 10px 12px; font-size: 16px; background: #fff; } input[type='file'] { padding: 10px; font-size: 14px; } button { min-height: 48px; border-radius: 6px; padding: 10px 16px; background: t.$accent; color: #fff; font-weight: 600; } :focus-visible { @include t.focus; } button:disabled { opacity: .5; } p { font-size: 14px; line-height: 1.5; } [role='alert'] { color: #a52424; } }
+.form .check { display: flex; align-items: center; min-height: 48px; gap: 10px; input { width: 20px; height: 20px; accent-color: t.$accent; } }
+.memberAccess { min-width: 0; max-width: 100%; summary { display: flex; align-items: center; min-height: 48px; cursor: pointer; text-decoration: underline; font-size: 14px; } summary:focus-visible { @include t.focus; } form { padding: 12px 0; } legend { font-weight: 600; margin-bottom: 12px; } }
+.row { padding: 16px 0; border-top: 1px solid t.$line; &:first-of-type { border-top: 0; } summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 14px; text-decoration: underline; } details > form { margin: 12px 0; } }
+.product { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; > div:nth-child(2) { flex: 1; min-width: 0; } strong { font-weight: 650; } p { overflow-wrap: anywhere; } small { color: t.$muted; } }
+.photo { width: 64px; height: 64px; border-radius: 6px; flex-shrink: 0; }
+.availability { button { min-height: 44px; text-decoration: underline; font-size: 14px; color: t.$muted; } p { font-size: 14px; } }
+.empty { color: t.$muted; padding: 24px 0; }
+@media(min-width: 900px) { .layout { grid-template-columns: 340px minmax(0,1fr); } }

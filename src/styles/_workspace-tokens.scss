@@ -1,0 +1,11 @@
+$ink: #282b25;
+$muted: #696d62;
+$paper: #f5f4ef;
+$surface: #fff;
+$line: #dedfd7;
+$accent: #343930;
+$soft: #eff0ea;
+$danger: #a8322b;
+$radius: 8px;
+@mixin touch { min-height: 48px; touch-action: manipulation; }
+@mixin focus { outline: 3px solid #c78020; outline-offset: 2px; }

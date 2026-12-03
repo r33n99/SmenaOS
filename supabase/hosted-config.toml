@@ -1,0 +1,9 @@
+# Only declared properties are pushed. Keep local development settings in config.toml.
+project_id = "smenaos"
+
+[auth]
+site_url = "http://localhost:3010"
+additional_redirect_urls = ["http://localhost:3010/auth/callback", "http://127.0.0.1:3010/auth/callback", "http://127.0.0.1:3100/auth/callback"]
+
+[auth.email]
+enable_confirmations = true

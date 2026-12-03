@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-22",
+  "scope": "local development and local production-build smoke; not cloud release",
+  "checks": {
+    "typecheck": "pass",
+    "lint": "pass",
+    "unitTests": 37,
+    "backendScenarios": 5,
+    "productionBuild": "pass",
+    "productionHttpSmoke": "health/login/register pass; unauthenticated worker/photo denied",
+    "runtimeAuditVulnerabilities": 0,
+    "backupRestore": "counts and SHA-256 table contents match; isolated empty database",
+    "remoteTls": "certificate verification forced; driver options inspected",
+    "browserConsoleErrors": 0,
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 1025,
+        "height": 769
+      },
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "browserFlows": [
+      "photo upload",
+      "catalog edit/archive/re-enable",
+      "cash sale",
+      "void with reason",
+      "replacement sale",
+      "expense",
+      "close without discrepancy",
+      "report/calendar keyboard",
+      "member locations"
+    ],
+    "example": {
+      "opening": 1000,
+      "voided": 261,
+      "sale": 130.5,
+      "expense": 30.5,
+      "closed": 1100,
+      "difference": 0
+    }
+  },
+  "afterCleanup": {
+    "users": 1,
+    "businesses": 0,
+    "sales": 0,
+    "migrations": 11
+  },
+  "cloud": {
+    "deployed": false,
+    "blockers": [
+      "Neon terms acceptance",
+      "hosting/domain budget approval",
+      "SMTP sender DNS",
+      "external monitoring and offsite backups"
+    ]
+  }
+}

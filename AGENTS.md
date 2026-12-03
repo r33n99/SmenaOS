@@ -20,7 +20,7 @@ Core promise:
 - Next.js App Router
 - React
 - TypeScript
-- Supabase/PostgreSQL
+- PostgreSQL + Drizzle ORM, self-hosted Better Auth
 - Tailwind + shadcn/ui
 - TanStack Query
 - React Hook Form + Zod
@@ -36,7 +36,7 @@ Every tenant-owned entity must be scoped by `business_id`.
 
 Never trust `business_id` received directly from the client without authorization checks.
 
-Use Supabase RLS as an additional security layer.
+Use PostgreSQL RLS as an additional security layer. Runtime queries use smena_backend and SET LOCAL ROLE smena_app with the identity derived from a verified server session. Never use the migration administrator connection in request handlers.
 
 ## AI-generated code
 

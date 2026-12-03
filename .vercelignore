@@ -1,0 +1,16 @@
+.env*
+/supabase/
+/test-results/
+/playwright-report/
+/tests/
+/docs/
+/db/
+/deploy/
+/scripts/*
+!/scripts/build-mail.mjs
+/.data/
+/.vercel/
+**/*.test.ts
+**/*.test.tsx
+*.tsbuildinfo
+*-verification.png

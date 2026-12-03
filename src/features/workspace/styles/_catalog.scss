@@ -1,0 +1,15 @@
+@use '../../../styles/workspace-tokens' as t;
+
+.saleWorkspace { display: grid; min-height: 0; }
+.catalog { min-width: 0; padding: 16px 14px 112px; }
+.search { display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid t.$line; border-radius: t.$radius; input { @include t.touch; width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; } &:focus-within { @include t.focus; } button { @include t.touch; width: 40px; display: flex; align-items: center; justify-content: center; } }
+.categories { display: flex; gap: 8px; margin: 12px 0 16px; overflow-x: auto; scrollbar-width: none; button { @include t.touch; flex-shrink: 0; padding: 8px 15px; border-radius: 6px; font-size: 14px; font-weight: 600; &[aria-pressed='true'] { background: t.$soft; } &:focus-visible { @include t.focus; } } }
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.product { overflow: hidden; border: 1px solid t.$line; border-radius: t.$radius; background: #fff; &[data-selected='true'] { border-color: t.$accent; box-shadow: 0 0 0 1px t.$accent; } }
+.productAdd { display: block; width: 100%; text-align: left; &:focus-visible { @include t.focus; outline-offset: -3px; } &:disabled { opacity: .65; } }
+.photo { aspect-ratio: 4 / 3; width: 100%; }
+.productInfo { display: block; padding: 9px 10px 5px; strong { display: block; font-weight: 650; font-size: 15px; line-height: 20px; min-height: 40px; overflow-wrap: anywhere; } > span { display: block; color: t.$muted; font-size: 14px; margin-top: 3px; font-variant-numeric: tabular-nums; } }
+.quantity { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 4px; button { @include t.touch; width: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: t.$soft; &:disabled { opacity: .35; } &:focus-visible { @include t.focus; } } output { min-width: 24px; text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; } }
+.inlineNotice { font-size: 14px; line-height: 1.5; color: t.$muted; margin: 12px 0; }
+@media (min-width: 680px) { .products { grid-template-columns: repeat(3, minmax(0, 1fr)); } .catalog { padding: 20px 20px 112px; } }
+@media (min-width: 960px) and (min-aspect-ratio: 1.15) { .saleWorkspace { height: 100%; grid-template-columns: minmax(0, 1fr) 320px; } .catalog { padding-bottom: 24px; overflow-y: auto; } }

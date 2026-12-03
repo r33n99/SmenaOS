@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-23",
+  "scope": "local MVP; no paid resources or cloud release",
+  "checks": {
+    "unitTests": 40,
+    "unitFiles": 8,
+    "backendScenarios": 6,
+    "build": "pass",
+    "typecheck": "pass",
+    "lint": "pass",
+    "backupRestore": "counts and SHA-256 contents match; isolated empty DB",
+    "browser": {
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844
+        },
+        {
+          "width": 1025,
+          "height": 769
+        },
+        {
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "consoleErrors": 0,
+      "flows": [
+        "load all 37 operations",
+        "find oldest receipt beyond previous 30-row limit",
+        "view original lines/prices",
+        "cancel found receipt and retain audit trail",
+        "new sale appears with previous search intact",
+        "filter expense and CARD"
+      ]
+    }
+  },
+  "afterFixtureCleanup": {
+    "users": 1,
+    "businesses": 0,
+    "sales": 0,
+    "migrations": 12
+  }
+}

@@ -1,0 +1,8 @@
+@use 'tokens' as t;
+
+.proposal { max-width: 1260px; margin: 0 auto; padding: 14px 20px 16px; border-bottom: 1px solid t.$line; }
+.proposal__heading { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; font-size: 14px; a { color: t.$accent; text-decoration: none; } }
+.variants { display: flex; margin: 12px 0 8px; gap: 8px; button { @include t.touch; flex: 1; border: 1px solid t.$line; border-radius: 6px; background: #fff; font-size: 14px; font-weight: 600; &[aria-pressed='true'] { border-color: t.$ink; background: t.$ink; color: #fff; } } }
+.proposal p { font-size: 13px; line-height: 1.5; }
+.proposal small { display: block; margin-top: 4px; font-size: 11px; color: t.$muted; }
+@media (min-width: 760px) { .variants { max-width: 520px; } }
