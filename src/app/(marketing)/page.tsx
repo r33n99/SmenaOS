@@ -32,8 +32,9 @@ export default function HomePage() {
           </div>
         </div>
 
-        <Card className="overflow-hidden border-primary/15 bg-card shadow-2xl shadow-primary/10">
+        <Card aria-label="Пример экрана владельца с вымышленными данными" className="overflow-hidden border-primary/15 bg-card shadow-2xl shadow-primary/10">
           <CardContent className="p-0">
+            <p className="border-b bg-muted/40 px-6 py-2 text-xs text-muted-foreground">Пример экрана · данные вымышленные</p>
             <div className="flex items-center justify-between border-b px-6 py-4">
               <div>
                 <p className="text-sm text-muted-foreground">Сегодня · Coffee Point</p>
