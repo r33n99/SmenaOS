@@ -36,9 +36,11 @@ export default async function ProductLayout({
             <Button asChild variant="ghost">
               <Link href="/app/shifts">Смены</Link>
             </Button>
-            <Button asChild variant="ghost">
-              <Link href="/app/products">Товары</Link>
-            </Button>
+            {member.role !== "EMPLOYEE" && (
+              <Button asChild variant="ghost">
+                <Link href="/app/products">Товары</Link>
+              </Button>
+            )}
             <Button asChild variant="ghost">
               <Link href="/app/reports">Отчёты</Link>
             </Button>
