@@ -51,6 +51,15 @@ async function rejects(promise: Promise<unknown>, message: string) {
   catch (error) { expect(databaseError(error).message).toBe(message); }
 }
 
+test("proxy redirects anonymous visitors away from the workspace before rendering", async ({ request }) => {
+  for (const path of ["/app", "/app/dashboard", "/app/shifts", "/onboarding"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(307);
+    expect(new URL(response.headers().location, origin).href, path).toBe(origin + "/login");
+  }
+  expect((await request.get("/", { maxRedirects: 0 })).status()).toBe(200);
+});
+
 test("persistent action limiter rejects concurrent excess and resets after its window", async () => {
   const key="test:"+randomUUID(), now=Date.now();
   try {
